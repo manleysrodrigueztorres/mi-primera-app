@@ -1,18 +1,17 @@
 'use client';
-import { useState } from 'react'; // 1. Importamos la "memoria"
+import { useState } from 'react';
+import Link from 'next/link'; // 1. Importamos Link
 
 export default function Home() {
   
-  // 2. Creamos la variable "contador" y su función para cambiarla "setContador".
-  // El (0) significa que empieza en cero.
   const [contador, setContador] = useState(0);
 
   const incrementar = () => {
-    setContador(contador + 1); // Tomamos el valor actual y sumamos 1
+    setContador(contador + 1);
   };
 
   const reiniciar = () => {
-    setContador(0); // Volvemos a cero
+    setContador(0);
   };
 
   return (
@@ -26,13 +25,11 @@ export default function Home() {
         Ejemplo de estado en Next.js
       </p>
 
-      {/* Aquí mostramos la variable dinámica */}
       <div className="text-9xl font-bold mb-10 font-mono">
         {contador}
       </div>
 
-      <div className="flex gap-4">
-        {/* Botón para sumar */}
+      <div className="flex gap-4 mb-12">
         <button 
           onClick={incrementar}
           className="px-8 py-4 bg-green-500 hover:bg-green-600 rounded-xl font-bold text-xl transition transform active:scale-95"
@@ -40,7 +37,6 @@ export default function Home() {
           + Sumar
         </button>
 
-        {/* Botón para reiniciar (aparece solo si el contador no es 0) */}
         <button 
           onClick={reiniciar}
           className="px-8 py-4 bg-red-500 hover:bg-red-600 rounded-xl font-bold text-xl transition transform active:scale-95"
@@ -48,6 +44,14 @@ export default function Home() {
           Reiniciar
         </button>
       </div>
+
+      {/* Nuevo enlace a la página Sobre Mí */}
+      <Link 
+        href="/sobre-mi"
+        className="text-blue-400 hover:text-blue-300 underline underline-offset-4"
+      >
+        Ir a la página "Sobre Mí" ➡
+      </Link>
 
     </div>
   );
